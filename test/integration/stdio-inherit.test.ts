@@ -6,21 +6,14 @@ import url from 'url';
 const __dirname = path.dirname(typeof __filename !== 'undefined' ? __filename : url.fileURLToPath(import.meta.url));
 
 describe('stdio=inherit with sustained output', () => {
-  const MAX_DURATION = 10000;
   const FIXTURE = path.join(__dirname, '..', 'fixtures', 'sustained-output.js');
 
-  it('should complete without hanging on long-running processes', function (done) {
-    this.timeout(MAX_DURATION);
-    const startTime = Date.now();
-
+  it('should complete without hanging on long-running processes', (done) => {
     spawnStreaming('node', [FIXTURE], { stdio: 'inherit' }, { prefix: 'test' }, (err, res) => {
       if (err) return done(new Error(`Process failed: ${err.message}`));
 
-      // Should complete in reasonable time
-      const duration = Date.now() - startTime;
       if (!res) return done(new Error('No result'));
       assert.ok(res, 'Should return result object');
-      assert.ok(duration < MAX_DURATION, `Should complete in < ${MAX_DURATION}ms (took ${duration}ms)`);
       done();
     });
   });
