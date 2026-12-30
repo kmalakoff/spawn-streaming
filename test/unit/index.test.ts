@@ -3,7 +3,7 @@ import isVersion from 'is-version';
 import Pinkie from 'pinkie-promise';
 import type { SpawnResult } from 'spawn-streaming';
 import spawnStreaming from 'spawn-streaming';
-import getLines from '../lib/getLines.ts';
+import getLines from '../lib/get-lines.ts';
 
 const isWindows = process.platform === 'win32' || /^(msys|cygwin)$/.test(process.env.OSTYPE ?? '');
 const NODE = isWindows ? 'node.exe' : 'node';

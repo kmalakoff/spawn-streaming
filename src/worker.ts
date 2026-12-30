@@ -1,9 +1,9 @@
 import spawn, { crossSpawn, type SpawnError, type SpawnResult } from 'cross-spawn-cb';
 import oo from 'on-one';
 import Queue from 'queue-cb';
-import concatWritable from './lib/concatWritable.ts';
-import nextColor from './lib/nextColor.ts';
-import prefixTransform from './lib/prefixTransform.ts';
+import concatWritable from './lib/concat-writable.ts';
+import nextColor from './lib/next-color.ts';
+import prefixTransform from './lib/prefix-transform.ts';
 
 import type { ColorFunction, SpawnCallback, SpawnOptions, StreamingOptions } from './types.ts';
 
